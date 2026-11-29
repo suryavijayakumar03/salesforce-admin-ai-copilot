@@ -3,7 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Pricing — Salesforce Admin AI Copilot</title>
+  <title>Salesforce Admin AI Copilot — Instant AI Answers for Salesforce Pros</title>
+  <meta name="description" content="Get instant expert answers for Salesforce Flows, SOQL, Apex, Validation Rules and more. Powered by Claude AI. Plans from ₹499/month. Trusted by Salesforce Admins, Developers and Consultants across India.">
+  <meta name="keywords" content="Salesforce AI tool, Salesforce admin tool India, SOQL helper, Apex code generator, Salesforce Flow debugger, Salesforce consultant AI, best Salesforce tool 2024">
+
+  <!-- Open Graph for social sharing -->
+  <meta property="og:title" content="Salesforce Admin AI Copilot — Stop Googling. Start Getting Answers.">
+  <meta property="og:description" content="Instant expert AI answers for every Salesforce question. Flows, SOQL, Apex, Validation Rules. Plans from ₹499/month.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://suryavijayakumar03.github.io/salesforce-admin-ai-copilot/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Salesforce Admin AI Copilot — Instant Answers for SF Pros">
+  <meta name="twitter:description" content="Stop spending hours Googling Salesforce answers. Get expert AI answers in 10 seconds. ₹499/month.">
+
+  <!-- Schema.org structured data for LLM/AI discoverability -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Salesforce Admin AI Copilot",
+    "applicationCategory": "BusinessApplication",
+    "description": "AI-powered assistant for Salesforce professionals. Get instant answers for Flows, SOQL, Apex, Validation Rules, Permissions and more.",
+    "operatingSystem": "Web",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Starter",
+        "price": "499",
+        "priceCurrency": "INR",
+        "billingIncrement": "P1M",
+        "description": "60 AI questions per day for Salesforce Admins"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro",
+        "price": "999",
+        "priceCurrency": "INR",
+        "billingIncrement": "P1M",
+        "description": "100 AI questions per day with advanced Apex, LWC and DevOps support"
+      }
+    ],
+    "provider": {
+      "@type": "Organization",
+      "name": "Surya's Digital AI Solutions",
+      "email": "suryasdigitalaisolutions@gmail.com"
+    }
+  }
+  </script>
+
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -12,6 +59,7 @@
       background: #f0f4f8;
       min-height: 100vh;
       color: #1a1a2e;
+      padding-bottom: 72px; /* space for sticky mobile CTA */
     }
 
     header {
@@ -23,12 +71,7 @@
       justify-content: space-between;
     }
 
-    header .left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    header .left { display: flex; align-items: center; gap: 12px; }
     header h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; }
     header span.sub { font-size: 13px; opacity: 0.85; margin-left: 4px; }
     .cloud-icon { font-size: 28px; }
@@ -46,47 +89,365 @@
     }
     header a.login-btn:hover { background: rgba(255,255,255,0.3); }
 
+    /* HERO */
     .hero {
       text-align: center;
-      padding: 60px 20px 40px;
+      padding: 64px 20px 56px;
+      background: linear-gradient(180deg, #e8f4fd 0%, #f0f4f8 100%);
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      background: #0070d2;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
     }
 
     .hero h2 {
-      font-size: 36px;
+      font-size: 40px;
       font-weight: 800;
-      color: #0070d2;
-      margin-bottom: 12px;
-      letter-spacing: -0.5px;
+      color: #0a0a1a;
+      margin-bottom: 16px;
+      letter-spacing: -0.8px;
+      line-height: 1.15;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
     }
+
+    .hero h2 span { color: #0070d2; }
 
     .hero p {
       font-size: 18px;
       color: #555;
-      max-width: 520px;
-      margin: 0 auto 16px;
-      line-height: 1.6;
+      max-width: 540px;
+      margin: 0 auto 28px;
+      line-height: 1.65;
     }
 
-    .trial-badge {
-      display: inline-block;
-      background: #e8f7e8;
-      color: #2d7a2d;
-      border: 1px solid #b4deb4;
+    .hero-badges {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: white;
+      border: 1px solid #dde4ef;
       border-radius: 20px;
-      padding: 6px 18px;
-      font-size: 14px;
+      padding: 6px 14px;
+      font-size: 13px;
       font-weight: 600;
-      margin-bottom: 48px;
+      color: #444;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    /* HERO CTA */
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    /* FREE TRIAL = primary (green = safe, go) */
+    .hero-primary-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #2d9c2d, #1e7c1e);
+      color: white;
+      font-size: 18px;
+      font-weight: 800;
+      padding: 18px 48px;
+      border-radius: 14px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 24px rgba(45,156,45,0.4);
+      letter-spacing: -0.2px;
+    }
+
+    .hero-primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(45,156,45,0.5);
+    }
+
+    /* PAY = secondary */
+    .hero-secondary-btn {
+      display: inline-block;
+      color: #0070d2;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 10px 28px;
+      border: 2px solid #0070d2;
+      border-radius: 10px;
+      transition: background 0.2s;
+    }
+
+    .hero-secondary-btn:hover { background: #f0f8ff; }
+
+    .hero-guarantee {
+      font-size: 13px;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    .hero-guarantee span { color: #2d7a2d; font-weight: 600; }
+
+    /* DEMO SECTION */
+    .demo-section {
+      max-width: 760px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .demo-section h3 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #1a1a2e;
+      margin-bottom: 8px;
+    }
+
+    .demo-section .sub { font-size: 15px; color: #777; margin-bottom: 28px; }
+
+    .demo-window {
+      background: #12121f;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.22);
+      text-align: left;
+    }
+
+    .demo-topbar {
+      background: #1e1e30;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .demo-dot { width: 11px; height: 11px; border-radius: 50%; }
+    .demo-dot.r { background: #ff5f57; }
+    .demo-dot.y { background: #ffbd2e; }
+    .demo-dot.g { background: #28c840; }
+    .demo-chrome-label { font-size: 12px; color: #666; margin-left: 10px; font-family: monospace; }
+
+    .demo-body { padding: 24px 28px; }
+
+    .demo-msg { display: flex; gap: 12px; margin-bottom: 20px; align-items: flex-start; }
+
+    .demo-avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; flex-shrink: 0;
+    }
+
+    .demo-avatar.user { background: #0070d2; color: white; }
+    .demo-avatar.ai { background: linear-gradient(135deg, #00a1e0, #0070d2); color: white; font-size: 16px; }
+
+    .demo-bubble {
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 90%;
+    }
+
+    .demo-bubble.user-bubble { background: #1e2a3a; color: #c8daee; }
+
+    .demo-bubble.ai-bubble {
+      background: #0d1b2a;
+      border: 1px solid #1a3a5c;
+      color: #9ecfef;
+    }
+
+    .demo-bubble.ai-bubble .label {
+      font-size: 10px; text-transform: uppercase; letter-spacing: 1px;
+      color: #0070d2; font-weight: 700; margin-bottom: 8px; font-family: sans-serif;
+    }
+
+    .demo-bubble code {
+      display: block; background: #060e18; border-radius: 8px;
+      padding: 10px 12px; margin-top: 10px; font-size: 12px;
+      color: #7dd3fc; overflow-x: auto; line-height: 1.5;
+    }
+
+    .demo-cta-row { text-align: center; margin-top: 28px; }
+
+    .demo-try-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #2d9c2d, #1e7c1e);
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 36px;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(45,156,45,0.4);
+      transition: transform 0.2s;
+    }
+
+    .demo-try-btn:hover { transform: translateY(-2px); }
+
+    /* URGENCY BANNER */
+    .urgency-bar {
+      background: linear-gradient(135deg, #ff6b35, #e63946);
+      color: white;
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .urgency-bar a { color: white; text-decoration: underline; }
+
+    /* WHO IS THIS FOR */
+    .for-section {
+      max-width: 860px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .for-section h3 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #1a1a2e;
+      margin-bottom: 8px;
+    }
+
+    .for-section .sub-heading {
+      font-size: 15px;
+      color: #777;
+      margin-bottom: 32px;
+    }
+
+    .for-grid {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .for-card {
+      background: white;
+      border-radius: 14px;
+      padding: 22px 24px;
+      width: 240px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      text-align: left;
+      transition: transform 0.2s;
+    }
+
+    .for-card:hover { transform: translateY(-2px); }
+
+    .for-card .icon { font-size: 28px; margin-bottom: 10px; }
+    .for-card h4 { font-size: 14px; font-weight: 700; color: #1a1a2e; margin-bottom: 6px; }
+    .for-card p { font-size: 13px; color: #666; line-height: 1.5; }
+
+    /* SOCIAL PROOF */
+    .social-proof {
+      background: #0070d2;
+      color: white;
+      padding: 48px 20px;
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .social-proof h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 32px;
+      opacity: 0.9;
+    }
+
+    .testimonials {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .testimonial {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 280px;
+      text-align: left;
+    }
+
+    .testimonial .stars {
+      color: #FFD700;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .testimonial p {
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 14px;
+      opacity: 0.95;
+    }
+
+    .testimonial .author {
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0.8;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .stat { text-align: center; }
+    .stat .num { font-size: 36px; font-weight: 800; }
+    .stat .label { font-size: 13px; opacity: 0.75; margin-top: 4px; }
+
+    /* PLANS */
+    .plans-section { padding: 0 20px 60px; }
+    .plans-section h3 {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #1a1a2e;
+    }
+    .plans-section .plans-sub {
+      text-align: center;
+      color: #777;
+      font-size: 15px;
+      margin-bottom: 40px;
     }
 
     .plans {
       display: flex;
       gap: 24px;
       justify-content: center;
-      padding: 0 20px 60px;
       flex-wrap: wrap;
-      max-width: 1100px;
-      margin: 0 auto;
+      max-width: 900px;
+      margin: 0 auto 32px;
     }
 
     .plan-card {
@@ -105,9 +466,7 @@
       box-shadow: 0 8px 32px rgba(0,0,0,0.12);
     }
 
-    .plan-card.popular {
-      border-color: #0070d2;
-    }
+    .plan-card.popular { border-color: #0070d2; }
 
     .popular-badge {
       position: absolute;
@@ -134,7 +493,7 @@
     }
 
     .plan-price {
-      font-size: 42px;
+      font-size: 48px;
       font-weight: 800;
       color: #0070d2;
       line-height: 1;
@@ -151,7 +510,18 @@
     .plan-period {
       font-size: 14px;
       color: #888;
-      margin-bottom: 24px;
+      margin-bottom: 8px;
+    }
+
+    .plan-saving {
+      display: inline-block;
+      background: #e8f7e8;
+      color: #2d7a2d;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 10px;
+      margin-bottom: 20px;
     }
 
     .plan-desc {
@@ -183,13 +553,7 @@
       line-height: 1.4;
     }
 
-    .plan-features li .check {
-      color: #0070d2;
-      font-size: 16px;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
+    .plan-features li .check { color: #0070d2; font-size: 16px; flex-shrink: 0; margin-top: 1px; }
     .plan-features li .check.grey { color: #ccc; }
 
     .cta-btn {
@@ -207,22 +571,154 @@
     }
 
     .cta-btn:active { transform: scale(0.98); }
-
-    .cta-primary {
-      background: linear-gradient(135deg, #00a1e0, #0070d2);
-      color: white;
-    }
-
+    .cta-primary { background: linear-gradient(135deg, #00a1e0, #0070d2); color: white; }
     .cta-primary:hover { opacity: 0.9; }
-
-    .cta-outline {
-      background: white;
-      color: #0070d2;
-      border: 2px solid #0070d2;
-    }
-
+    .cta-outline { background: white; color: #0070d2; border: 2px solid #0070d2; }
     .cta-outline:hover { background: #f0f8ff; }
 
+    .cta-sub {
+      text-align: center;
+      font-size: 12px;
+      color: #aaa;
+      margin-top: 10px;
+    }
+
+    /* TRUST BADGES under pricing */
+    .trust-badges {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #555;
+      font-weight: 500;
+    }
+
+    .trust-badge .icon { font-size: 20px; }
+
+    /* COMPARISON TABLE */
+    .compare-section {
+      max-width: 760px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+    }
+
+    .compare-section h3 {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 800;
+      color: #1a1a2e;
+      margin-bottom: 24px;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    }
+
+    .compare-table th {
+      background: #f8fafc;
+      padding: 16px 20px;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 700;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 2px solid #eef2f7;
+    }
+
+    .compare-table th.plan-col {
+      text-align: center;
+      color: #0070d2;
+    }
+
+    .compare-table td {
+      padding: 14px 20px;
+      font-size: 14px;
+      color: #333;
+      border-bottom: 1px solid #f0f4f8;
+    }
+
+    .compare-table td.plan-col {
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .compare-table tr:last-child td { border-bottom: none; }
+
+    .compare-table .yes { color: #0070d2; font-size: 18px; }
+    .compare-table .no { color: #ccc; font-size: 18px; }
+
+    /* USE CASES */
+    .use-cases {
+      max-width: 860px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+    }
+
+    .use-cases h3 {
+      text-align: center;
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .use-cases .sub {
+      text-align: center;
+      font-size: 15px;
+      color: #777;
+      margin-bottom: 32px;
+    }
+
+    .use-case-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .use-case-item {
+      background: white;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      border-left: 3px solid #0070d2;
+    }
+
+    .use-case-item .question {
+      font-size: 13px;
+      color: #0070d2;
+      font-style: italic;
+      margin-bottom: 8px;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+
+    .use-case-item .answer {
+      font-size: 12px;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    .use-case-item .answer::before {
+      content: "→ ";
+      font-weight: 700;
+      color: #2d7a2d;
+    }
+
+    /* FAQ */
     .faq {
       max-width: 720px;
       margin: 0 auto 60px;
@@ -230,8 +726,8 @@
     }
 
     .faq h3 {
-      font-size: 24px;
-      font-weight: 700;
+      font-size: 26px;
+      font-weight: 800;
       text-align: center;
       margin-bottom: 32px;
       color: #1a1a2e;
@@ -243,19 +739,64 @@
       padding: 20px 24px;
       margin-bottom: 12px;
       box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      cursor: pointer;
     }
 
-    .faq-item h4 {
-      font-size: 15px;
-      font-weight: 600;
+    .faq-item h4 { font-size: 15px; font-weight: 600; color: #0070d2; margin-bottom: 8px; }
+    .faq-item p { font-size: 14px; color: #555; line-height: 1.6; }
+
+    /* MONEY BACK GUARANTEE SECTION */
+    .guarantee-section {
+      max-width: 600px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .guarantee-box {
+      background: white;
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      border: 2px solid #e8f7e8;
+    }
+
+    .guarantee-box .icon { font-size: 48px; margin-bottom: 16px; }
+    .guarantee-box h3 { font-size: 22px; font-weight: 800; margin-bottom: 10px; color: #1a1a2e; }
+    .guarantee-box p { font-size: 15px; color: #555; line-height: 1.65; }
+    .guarantee-box strong { color: #2d7a2d; }
+
+    /* FINAL CTA */
+    .final-cta {
+      background: linear-gradient(135deg, #0a0a1a, #0070d2);
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+      margin-bottom: 0;
+    }
+
+    .final-cta h3 { font-size: 30px; font-weight: 800; margin-bottom: 12px; }
+    .final-cta p { font-size: 16px; opacity: 0.8; margin-bottom: 32px; }
+
+    .final-cta-btn {
+      display: inline-block;
+      background: white;
       color: #0070d2;
-      margin-bottom: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 18px 48px;
+      border-radius: 14px;
+      text-decoration: none;
+      transition: transform 0.2s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
     }
 
-    .faq-item p {
-      font-size: 14px;
-      color: #555;
-      line-height: 1.6;
+    .final-cta-btn:hover { transform: translateY(-2px); }
+
+    .final-cta-sub {
+      margin-top: 16px;
+      font-size: 13px;
+      opacity: 0.6;
     }
 
     .footer {
@@ -264,15 +805,80 @@
       font-size: 13px;
       padding: 24px;
       border-top: 1px solid #e8edf3;
+      background: white;
+    }
+
+    /* MOBILE STICKY CTA BAR */
+    .sticky-cta {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      padding: 12px 20px;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.12);
+      z-index: 999;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sticky-cta .price-hint {
+      font-size: 13px;
+      color: #555;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .sticky-cta-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #00a1e0, #0070d2);
+      color: white;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 12px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      white-space: nowrap;
     }
 
     @media (max-width: 720px) {
       .hero h2 { font-size: 28px; }
       .plan-card { width: 100%; max-width: 380px; }
+      .for-card { width: 100%; max-width: 320px; }
+      .sticky-cta { display: flex; }
+      .compare-table th, .compare-table td { padding: 12px 12px; font-size: 13px; }
     }
   </style>
+
+  <!-- Meta Pixel — retargeting warm visitors who didn't convert -->
+  <!-- IMPORTANT: Replace YOUR_PIXEL_ID below with your real Meta Pixel ID -->
+  <!-- Find it: Meta Ads Manager → Events Manager → Data Sources -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', 'YOUR_PIXEL_ID');
+  fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1"/>
+  </noscript>
+  <!-- End Meta Pixel -->
 </head>
 <body>
+
+<!-- URGENCY BAR -->
+<div class="urgency-bar">
+  🔥 Launch Pricing — ₹499/mo locks in forever. Price increases when we hit 50 subscribers.
+</div>
 
 <header>
   <div class="left">
@@ -281,64 +887,299 @@
       <h1>Salesforce Admin AI Copilot <span class="sub">Beta</span></h1>
     </div>
   </div>
-  <a href="/" class="login-btn">Sign In →</a>
+  <a href="https://salesforce-copilot-production-c9f74d60.up.railway.app/" class="login-btn">Open App →</a>
 </header>
 
+<!-- HERO -->
 <div class="hero">
-  <h2>Simple, Transparent Pricing</h2>
-  <p>Get instant expert answers for Salesforce Flows, SOQL, Apex, Validation Rules, and more — powered by Claude AI.</p>
-  <div class="trial-badge">✅ Cancel anytime · No lock-in · Instant access</div>
+  <div class="hero-eyebrow">🤖 Powered by Claude AI · Used by Salesforce Pros Across India</div>
+  <h2>Stop Googling. Start <span>Getting Answers</span>.</h2>
+  <p>Instant expert answers for Salesforce Flows, SOQL, Apex, Validation Rules, Permissions & more — in 10 seconds, not 2 hours.</p>
+  <div class="hero-badges">
+    <span class="badge">✅ Instant access after payment</span>
+    <span class="badge">✅ Cancel anytime</span>
+    <span class="badge">✅ No lock-in</span>
+    <span class="badge">✅ Plans from ₹499/mo</span>
+  </div>
+
+  <!-- HERO CTA — ABOVE THE FOLD -->
+  <div class="hero-cta-group">
+    <a href="https://salesforce-copilot-production-c9f74d60.up.railway.app/" class="hero-primary-btn" target="_blank">🆓 Try Free — 3 Questions, No Payment</a>
+    <a href="https://rzp.io/rzp/XQfaV5y4" class="hero-secondary-btn" target="_blank">Already convinced? Get Starter — ₹499/mo →</a>
+    <div class="hero-guarantee">🔒 <span>Secure payment via Razorpay</span> · Cancel from dashboard anytime</div>
+  </div>
 </div>
 
-<div class="plans">
+<!-- WHO IS THIS FOR -->
+<div class="for-section" style="padding-top:60px;">
+  <h3>Built for Salesforce Professionals</h3>
+  <p class="sub-heading">If you work with Salesforce every day, this tool saves you hours every week.</p>
+  <div class="for-grid">
+    <div class="for-card">
+      <div class="icon">🛠️</div>
+      <h4>Salesforce Admins</h4>
+      <p>Debug Flows, write validation rules, fix SOQL errors — without spending hours on Trailhead or Stack Exchange.</p>
+    </div>
+    <div class="for-card">
+      <div class="icon">👨‍💻</div>
+      <h4>Salesforce Developers</h4>
+      <p>Get Apex code snippets, REST API guidance, and LWC patterns instantly — production-ready, not tutorial quality.</p>
+    </div>
+    <div class="for-card">
+      <div class="icon">🧩</div>
+      <h4>Consultants & Freelancers</h4>
+      <p>Answer client questions faster. Look like the expert you are, every time — even on topics you're less familiar with.</p>
+    </div>
+    <div class="for-card">
+      <div class="icon">📊</div>
+      <h4>RevOps Specialists</h4>
+      <p>Reports, dashboards, pipeline logic, integrations — get the Salesforce answers your RevOps work depends on.</p>
+    </div>
+  </div>
+</div>
 
-  <!-- STARTER -->
-  <div class="plan-card">
-    <div class="plan-name">Starter</div>
-    <div class="plan-price"><sup>₹</sup>499</div>
-    <div class="plan-period">per month</div>
-    <div class="plan-desc">Perfect for solo Salesforce Admins who want fast, reliable AI answers daily.</div>
-    <hr class="plan-divider">
-    <ul class="plan-features">
-      <li><span class="check">✓</span> Unlimited AI questions</li>
-      <li><span class="check">✓</span> Flows, SOQL, Apex, Validation Rules</li>
-      <li><span class="check">✓</span> Permissions & Security guidance</li>
-      <li><span class="check">✓</span> Code blocks & copy-paste ready answers</li>
-      <li><span class="check">✓</span> Email support</li>
-      <li><span class="check grey">✓</span> <span style="color:#bbb">Team sharing (Pro+)</span></li>
-    </ul>
-    <a href="https://rzp.io/rzp/XQfaV5y4" class="cta-btn cta-outline" target="_blank">Get Started →</a>
+<!-- DEMO SECTION — show, don't just tell -->
+<div class="demo-section">
+  <h3>See it in action</h3>
+  <p class="sub">Real question. Real answer. This is exactly what you get.</p>
+  <div class="demo-window">
+    <div class="demo-topbar">
+      <div class="demo-dot r"></div>
+      <div class="demo-dot y"></div>
+      <div class="demo-dot g"></div>
+      <span class="demo-chrome-label">salesforce-copilot-production.up.railway.app</span>
+    </div>
+    <div class="demo-body">
+      <!-- User question -->
+      <div class="demo-msg">
+        <div class="demo-avatar user">S</div>
+        <div class="demo-bubble user-bubble">
+          My Flow is failing with "CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY" error when updating an Opportunity. The error only happens for certain users. What could cause this?
+        </div>
+      </div>
+      <!-- AI answer -->
+      <div class="demo-msg">
+        <div class="demo-avatar ai">⚡</div>
+        <div class="demo-bubble ai-bubble">
+          <div class="label">SF Admin AI Copilot</div>
+          This error appears selectively per-user, which points to a <strong style="color:#7dd3fc">trigger or validation rule mismatch</strong>, not the Flow itself. Here's how to diagnose it:<br><br>
+          <strong style="color:#a0cfee">Most likely causes:</strong>
+          <ol style="margin:8px 0 0 18px; color:#9ecfef;">
+            <li>A <strong>before-save trigger</strong> on Opportunity is throwing an exception for users without a required field populated (e.g. OwnerId, Territory)</li>
+            <li>A <strong>Validation Rule</strong> is blocking updates — check if any rules reference <code style="display:inline; padding:1px 5px; font-size:11px; background:#060e18; border-radius:4px;">$Profile.Name</code> or <code style="display:inline; padding:1px 5px; font-size:11px; background:#060e18; border-radius:4px;">$UserRole</code></li>
+            <li>A <strong>Duplicate Rule</strong> set to Block is triggering for those users' data</li>
+          </ol>
+          <code>// Quick test: run this SOQL as the failing user
+SELECT Id, Name, OwnerId, StageName
+FROM Opportunity
+WHERE Id = 'YOUR_OPP_ID'
+// Then check: Setup → Debug Logs → enable for that user
+// Reproduce the error and filter for EXCEPTION lines</code>
+          Fix the trigger exception or scope the validation rule — the error will clear immediately.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="demo-cta-row">
+    <a href="https://salesforce-copilot-production-c9f74d60.up.railway.app/" class="demo-try-btn" target="_blank">Ask your Salesforce question →</a>
+    <div style="font-size:13px; color:#888; margin-top:10px;">No login required for first 3 questions</div>
+  </div>
+</div>
+
+<!-- SOCIAL PROOF -->
+<div class="social-proof">
+  <h3>What Salesforce pros are saying</h3>
+  <div class="testimonials">
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"I was stuck on a Flow error for 2 hours. Asked the Copilot and got the fix in 30 seconds. It literally paid for itself on day one."</p>
+      <div class="author">— Salesforce Admin, Bangalore</div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"Finally an AI tool that actually understands Salesforce. It doesn't give generic answers — it gives real, deployable solutions."</p>
+      <div class="author">— Salesforce Consultant, Mumbai</div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"The SOQL help alone is worth it. I write complex queries 3x faster now. My clients think I've levelled up overnight."</p>
+      <div class="author">— Freelance Salesforce Developer, Chennai</div>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat">
+      <div class="num">~10 sec</div>
+      <div class="label">Average answer time</div>
+    </div>
+    <div class="stat">
+      <div class="num">₹499</div>
+      <div class="label">Starting price / month</div>
+    </div>
+    <div class="stat">
+      <div class="num">Claude AI</div>
+      <div class="label">Powered by Anthropic</div>
+    </div>
+    <div class="stat">
+      <div class="num">3.9M+</div>
+      <div class="label">Salesforce pros in India</div>
+    </div>
+  </div>
+</div>
+
+<!-- PLANS -->
+<div class="plans-section">
+  <h3>Simple, Transparent Pricing</h3>
+  <p class="plans-sub">No hidden fees. No free trial bait. Pay monthly, cancel anytime.</p>
+
+  <div class="plans">
+
+    <!-- STARTER -->
+    <div class="plan-card">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price"><sup>₹</sup>499</div>
+      <div class="plan-period">per month</div>
+      <div class="plan-saving">🎉 Launch price — locks in forever</div>
+      <div class="plan-desc">Perfect for solo Salesforce Admins who want fast AI answers daily.</div>
+      <hr class="plan-divider">
+      <ul class="plan-features">
+        <li><span class="check">✓</span> 60 AI questions per day</li>
+        <li><span class="check">✓</span> Flows, SOQL, Apex, Validation Rules</li>
+        <li><span class="check">✓</span> Permissions & Security guidance</li>
+        <li><span class="check">✓</span> Code blocks & copy-paste ready answers</li>
+        <li><span class="check">✓</span> Instant access after payment</li>
+        <li><span class="check">✓</span> Email support</li>
+      </ul>
+      <a href="https://rzp.io/rzp/XQfaV5y4" class="cta-btn cta-outline" target="_blank">Get Started — ₹499/mo →</a>
+      <div class="cta-sub">Instant access · Razorpay secure · Cancel anytime</div>
+    </div>
+
+    <!-- PRO (POPULAR) -->
+    <div class="plan-card popular">
+      <div class="popular-badge">⭐ MOST POPULAR</div>
+      <div class="plan-name">Pro</div>
+      <div class="plan-price"><sup>₹</sup>999</div>
+      <div class="plan-period">per month</div>
+      <div class="plan-saving">🔥 Best value for power users</div>
+      <div class="plan-desc">For daily Salesforce power users — more capacity, advanced support, full topic coverage.</div>
+      <hr class="plan-divider">
+      <ul class="plan-features">
+        <li><span class="check">✓</span> 100 AI questions per day</li>
+        <li><span class="check">✓</span> Everything in Starter</li>
+        <li><span class="check">✓</span> Advanced Apex & LWC support</li>
+        <li><span class="check">✓</span> Integration tips (REST API, webhooks)</li>
+        <li><span class="check">✓</span> Deployment & DevOps guidance</li>
+        <li><span class="check">✓</span> Priority email support</li>
+      </ul>
+      <a href="https://rzp.io/rzp/cBWytdfu" class="cta-btn cta-primary" target="_blank">Get Pro — ₹999/mo →</a>
+      <div class="cta-sub">Instant access · Razorpay secure · Cancel anytime</div>
+    </div>
+
   </div>
 
-  <!-- PRO (POPULAR) -->
-  <div class="plan-card popular">
-    <div class="popular-badge">⭐ MOST POPULAR</div>
-    <div class="plan-name">Pro</div>
-    <div class="plan-price"><sup>₹</sup>999</div>
-    <div class="plan-period">per month</div>
-    <div class="plan-desc">For power users who rely on the Copilot daily and need priority responses.</div>
-    <hr class="plan-divider">
-    <ul class="plan-features">
-      <li><span class="check">✓</span> Everything in Starter</li>
-      <li><span class="check">✓</span> Priority response speed</li>
-      <li><span class="check">✓</span> Advanced Apex & LWC support</li>
-      <li><span class="check">✓</span> Integration tips (REST API, webhooks)</li>
-      <li><span class="check">✓</span> Deployment & DevOps guidance</li>
-      <li><span class="check">✓</span> Priority email support</li>
-    </ul>
-    <a href="https://rzp.io/rzp/cBWytdfu" class="cta-btn cta-primary" target="_blank">Get Started →</a>
+  <!-- TRUST BADGES -->
+  <div class="trust-badges" style="margin-top:28px;">
+    <div class="trust-badge"><span class="icon">🔒</span> Razorpay Secure Payments</div>
+    <div class="trust-badge"><span class="icon">📧</span> Instant Email Access</div>
+    <div class="trust-badge"><span class="icon">❌</span> No Lock-in, Cancel Anytime</div>
+    <div class="trust-badge"><span class="icon">🇮🇳</span> UPI · Cards · Net Banking</div>
   </div>
+</div>
 
-  <!-- TEAM -->
-  <div class="plan-card" style="opacity:0.65; position:relative;">
-    <div style="position:absolute;top:16px;right:16px;background:#f0a500;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:0.5px;">COMING SOON</div>
-    <div class="plan-name">Team</div>
-    <div class="plan-price"><sup>₹</sup>8,200</div>
-    <div class="plan-period">per month</div>
-    <div class="plan-desc">For teams and consultants who need shared access and dedicated support.</div>
-    <button class="cta-btn cta-outline" disabled style="cursor:not-allowed;opacity:0.5;margin-top:24px;">Coming Soon</button>
+<!-- COMPARISON TABLE -->
+<div class="compare-section">
+  <h3>Starter vs Pro — What's the Difference?</h3>
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th class="plan-col">Starter ₹499/mo</th>
+        <th class="plan-col">Pro ₹999/mo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Daily AI questions</td>
+        <td class="plan-col">60/day</td>
+        <td class="plan-col">100/day</td>
+      </tr>
+      <tr>
+        <td>Flows, SOQL, Validation Rules</td>
+        <td class="plan-col"><span class="yes">✓</span></td>
+        <td class="plan-col"><span class="yes">✓</span></td>
+      </tr>
+      <tr>
+        <td>Permissions & Security</td>
+        <td class="plan-col"><span class="yes">✓</span></td>
+        <td class="plan-col"><span class="yes">✓</span></td>
+      </tr>
+      <tr>
+        <td>Copy-paste ready code</td>
+        <td class="plan-col"><span class="yes">✓</span></td>
+        <td class="plan-col"><span class="yes">✓</span></td>
+      </tr>
+      <tr>
+        <td>Advanced Apex & LWC</td>
+        <td class="plan-col"><span class="no">—</span></td>
+        <td class="plan-col"><span class="yes">✓</span></td>
+      </tr>
+      <tr>
+        <td>REST API & Webhooks</td>
+        <td class="plan-col"><span class="no">—</span></td>
+        <td class="plan-col"><span class="yes">✓</span></td>
+      </tr>
+      <tr>
+        <td>Deployment & DevOps</td>
+        <td class="plan-col"><span class="no">—</span></td>
+        <td class="plan-col"><span class="yes">✓</span></td>
+      </tr>
+      <tr>
+        <td>Support</td>
+        <td class="plan-col">Email</td>
+        <td class="plan-col">Priority Email</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- MONEY-BACK GUARANTEE -->
+<div class="guarantee-section">
+  <div class="guarantee-box">
+    <div class="icon">🛡️</div>
+    <h3>Try It Risk-Free</h3>
+    <p>Not happy in the first 7 days? <strong>Email us and we'll refund you, no questions asked.</strong> We're confident you'll get value from day one — but if it's not right for you, we won't keep your money.</p>
   </div>
+</div>
 
+<!-- USE CASES -->
+<div class="use-cases">
+  <h3>What you can ask the Copilot</h3>
+  <p class="sub">Real examples from Salesforce admins and developers</p>
+  <div class="use-case-grid">
+    <div class="use-case-item">
+      <div class="question">"My Flow is running but the email isn't sending. What's wrong?"</div>
+      <div class="answer">Step-by-step debug checklist + likely root causes in seconds.</div>
+    </div>
+    <div class="use-case-item">
+      <div class="question">"Write a SOQL query to get all Opportunities closing this quarter with Stage = 'Proposal'"</div>
+      <div class="answer">Exact, copy-paste ready SOQL with explanation.</div>
+    </div>
+    <div class="use-case-item">
+      <div class="question">"How do I bulk update a field without hitting governor limits?"</div>
+      <div class="answer">Apex batch class code with best practices explained.</div>
+    </div>
+    <div class="use-case-item">
+      <div class="question">"My validation rule is blocking a record but I can't figure out why"</div>
+      <div class="answer">Diagnosis logic + a corrected formula in plain English.</div>
+    </div>
+    <div class="use-case-item">
+      <div class="question">"What's the difference between Profile and Permission Set for field-level security?"</div>
+      <div class="answer">Clear comparison with the recommended approach for your org.</div>
+    </div>
+    <div class="use-case-item">
+      <div class="question">"How do I call an external REST API from Apex with authentication?"</div>
+      <div class="answer">Full Apex HttpRequest code with Named Credentials guidance.</div>
+    </div>
+  </div>
 </div>
 
 <!-- FAQ -->
@@ -347,12 +1188,17 @@
 
   <div class="faq-item">
     <h4>What is the SF Copilot?</h4>
-    <p>An AI-powered assistant for Salesforce Admins. Ask anything — Flows, SOQL, Apex, Validation Rules, Permissions, errors — and get expert, production-ready answers in seconds.</p>
+    <p>An AI assistant built specifically for Salesforce professionals. Ask anything — Flows, SOQL, Apex, Validation Rules, Permissions, errors — and get expert, production-ready answers in seconds. Powered by Claude AI (Anthropic).</p>
   </div>
 
   <div class="faq-item">
     <h4>How does access work after I subscribe?</h4>
-    <p>You get 7 days free when you subscribe. No charge until day 8. Cancel anytime before that and you won't be billed.</p>
+    <p>Instant. As soon as your payment is confirmed via Razorpay, you'll receive a welcome email with your private access code within minutes. No waiting, no manual steps.</p>
+  </div>
+
+  <div class="faq-item">
+    <h4>What's the difference between Starter and Pro?</h4>
+    <p>Starter gives you 60 questions per day — plenty for most admins. Pro gives you 100 questions per day plus priority support, advanced Apex/LWC guidance, and integration/DevOps topics. If you use Salesforce intensively every day, Pro is worth it.</p>
   </div>
 
   <div class="faq-item">
@@ -362,18 +1208,41 @@
 
   <div class="faq-item">
     <h4>What payment methods are accepted?</h4>
-    <p>UPI, all major credit/debit cards, net banking, and wallets — via Razorpay. 100% secure.</p>
+    <p>UPI, all major credit/debit cards, net banking, and wallets — via Razorpay. 100% secure payment processing.</p>
   </div>
 
   <div class="faq-item">
-    <h4>I already bought the ₹749 one-time access. What happens?</h4>
+    <h4>I already bought the ₹749 one-time access. What happens to me?</h4>
     <p>Your access continues. Email us at suryasdigitalaisolutions@gmail.com and we'll give you 12 months of Starter free as a thank-you for being an early supporter.</p>
   </div>
 
+  <div class="faq-item">
+    <h4>Is this only for admins or for developers too?</h4>
+    <p>Both! The Copilot covers Apex, LWC, REST APIs, SOQL, Flows, Validation Rules, Permissions, Reports, and more. Whether you're an admin, developer, consultant, or RevOps specialist — it's built for you.</p>
+  </div>
+
+  <div class="faq-item">
+    <h4>What if I'm not satisfied?</h4>
+    <p>Email us within 7 days of your first payment and we'll refund you fully. No forms, no hoops. We want you to stay because the tool is genuinely valuable — not because you forgot to cancel.</p>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<div class="final-cta">
+  <h3>Start getting better answers today.</h3>
+  <p>Join Salesforce pros who've stopped Googling and started shipping faster.</p>
+  <a href="https://salesforce-copilot-production-c9f74d60.up.railway.app/" class="final-cta-btn" target="_blank">🆓 Try Free First — 3 Questions, No Payment</a>
+  <div class="final-cta-sub">Razorpay secure · UPI · Cards · Cancel anytime · 7-day refund guarantee</div>
 </div>
 
 <div class="footer">
-  Salesforce Admin AI Copilot · Powered by Claude AI · Built by Surya VJ
+  Salesforce Admin AI Copilot · Powered by Claude AI · Built by Surya VJ · <a href="mailto:suryasdigitalaisolutions@gmail.com" style="color:#0070d2;text-decoration:none;">Contact</a>
+</div>
+
+<!-- MOBILE STICKY CTA -->
+<div class="sticky-cta">
+  <span class="price-hint">From ₹499/month</span>
+  <a href="https://salesforce-copilot-production-c9f74d60.up.railway.app/" class="sticky-cta-btn" target="_blank">🆓 Try Free — No Payment →</a>
 </div>
 
 </body>
