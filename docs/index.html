@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Salesforce Admin AI Copilot — Instant AI Answers for Salesforce Pros</title>
-  <meta name="description" content="Get instant expert answers for Salesforce Flows, SOQL, Apex, Validation Rules and more. Powered by Claude AI. 10 free questions, then one-time $3.99 (about ₹349) for lifetime access. Built by a Salesforce Admin with 9 years of experience.">
+  <meta name="description" content="Get instant expert answers for Salesforce Flows, SOQL, Apex, Validation Rules and more. Powered by Claude AI. Paste a Flow error email and get the exact fix. 10 free questions, then one-time $3.99 (about ₹349) for lifetime access. Built by a Salesforce Admin with 9 years of experience.">
   <meta name="keywords" content="Salesforce AI tool, Salesforce admin tool, SOQL helper, Apex code generator, Salesforce Flow debugger, Salesforce consultant AI, Salesforce AI assistant">
 
   <!-- Open Graph for social sharing -->
@@ -196,6 +196,20 @@
     .hero-guarantee span { color: #2d7a2d; font-weight: 600; }
 
     /* DEMO SECTION */
+    .fixer-section { max-width: 1000px; margin: 0 auto; padding: 56px 24px 8px; text-align: center; }
+    .fixer-section .tag { display: inline-block; background: #ffb020; color: #3b2a00; font-size: 12px; font-weight: 800; letter-spacing: .06em; border-radius: 20px; padding: 4px 12px; margin-bottom: 12px; }
+    .fixer-section h3 { font-size: 30px; font-weight: 800; color: #111827; margin-bottom: 10px; }
+    .fixer-section .sub { font-size: 16px; color: #555; max-width: 680px; margin: 0 auto 28px; line-height: 1.55; }
+    .fixer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; text-align: left; }
+    .fixer-box { background: #fff; border: 1px solid #e3e9f0; border-radius: 14px; padding: 18px 20px; box-shadow: 0 2px 10px rgba(0,0,0,.04); }
+    .fixer-box h4 { font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: #888; margin-bottom: 10px; }
+    .fixer-box pre { white-space: pre-wrap; font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; line-height: 1.5; color: #b42318; background: #fff6f5; border-radius: 8px; padding: 12px; margin: 0; }
+    .fixer-box ol { margin: 0; padding-left: 18px; font-size: 14px; color: #222; line-height: 1.6; }
+    .fixer-box ol li { margin-bottom: 6px; }
+    .fixer-points { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0 6px; }
+    .fixer-points span { background: #eef6ff; color: #0b5cad; border-radius: 20px; padding: 6px 14px; font-size: 13px; font-weight: 600; }
+    @media (max-width: 760px) { .fixer-grid { grid-template-columns: 1fr; } .fixer-section h3 { font-size: 24px; } }
+
     .demo-section {
       max-width: 760px;
       margin: 0 auto 60px;
@@ -885,6 +899,7 @@
   <h2>Stop Googling. Start <span>Getting Answers</span>.</h2>
   <p>Instant expert answers for Salesforce Flows, SOQL, Apex, Validation Rules, Permissions & more — in 10 seconds, not 2 hours.</p>
   <div class="hero-badges">
+    <span class="badge">🧯 NEW: Paste a Flow error, get the fix</span>
     <span class="badge">✅ 10 questions free</span>
     <span class="badge">✅ One-time payment</span>
     <span class="badge">✅ No subscription</span>
@@ -897,6 +912,40 @@
     <a href="https://suryaairevops.gumroad.com/l/sfcopilot" class="hero-secondary-btn" target="_blank">Already convinced? Get lifetime access — $3.99 →</a>
     <div class="hero-guarantee">🔒 <span>Secure checkout via Gumroad</span> · Cards & PayPal · Works worldwide</div>
   </div>
+</div>
+
+<!-- ERROR FIXER -->
+<div class="fixer-section">
+  <div class="tag">NEW · ERROR FIXER</div>
+  <h3>Got a Flow error email? Paste it. Get the fix.</h3>
+  <p class="sub">Salesforce error emails are long and hard to read. Paste the whole thing and get the element that failed, why it failed, the exact fix, and a fault path so users never see "unhandled fault" again.</p>
+  <div class="fixer-grid">
+    <div class="fixer-box">
+      <h4>You paste</h4>
+<pre>An error occurred with your "Opportunity_Closed_Won_Handler" flow
+Error element Update_Account_Status (FlowRecordUpdate).
+FIELD_CUSTOM_VALIDATION_EXCEPTION: Industry is required
+before an Account can become a Customer.
+...
+UPDATE RECORDS: Update_Account_Status
+Type = Customer
+Result: Failed to update records</pre>
+    </div>
+    <div class="fixer-box">
+      <h4>You get</h4>
+      <ol>
+        <li><strong>What failed:</strong> Update_Account_Status, blocked by a validation rule</li>
+        <li><strong>Why:</strong> the Account has no Industry, and a rule requires it before Type can be Customer</li>
+        <li><strong>The fix:</strong> step-by-step changes in Flow Builder</li>
+        <li><strong>Stop it happening again:</strong> the fault path to add and a friendly message for users</li>
+        <li><strong>Test it:</strong> quick checks to run in a sandbox</li>
+      </ol>
+    </div>
+  </div>
+  <div class="fixer-points">
+    <span>No install</span><span>No org access</span><span>No Agentforce licence</span><span>Emails masked automatically</span>
+  </div>
+  <a href="https://salesforce-copilot-production-c9f74d60.up.railway.app/?mode=error" class="hero-primary-btn" target="_blank" style="display:inline-block;margin-top:14px;">🧯 Fix my error free →</a>
 </div>
 
 <!-- WHO IS THIS FOR -->
@@ -995,6 +1044,12 @@ WHERE Id = 'YOUR_OPP_ID'
         <td class="plan-col"><span class="yes">✓</span></td>
       </tr>
       <tr>
+        <td>Paste an error email, get the fix</td>
+        <td class="plan-col"><span class="yes">✓</span> no setup</td>
+        <td class="plan-col">Works inside the org</td>
+        <td class="plan-col">Only if you write a good prompt</td>
+      </tr>
+      <tr>
         <td>Tuned only for Salesforce admin work</td>
         <td class="plan-col"><span class="yes">✓</span></td>
         <td class="plan-col"><span class="yes">✓</span></td>
@@ -1037,6 +1092,7 @@ WHERE Id = 'YOUR_OPP_ID'
       <hr class="plan-divider">
       <ul class="plan-features">
         <li><span class="check">✓</span> Up to 30 questions a day</li>
+        <li><span class="check">✓</span> Error Fixer for Flow, Apex and validation errors</li>
         <li><span class="check">✓</span> Flows, SOQL, Apex, Validation Rules</li>
         <li><span class="check">✓</span> Permissions, security and error debugging</li>
         <li><span class="check">✓</span> LWC, REST API and integration help</li>
@@ -1122,6 +1178,11 @@ WHERE Id = 'YOUR_OPP_ID'
   </div>
 
   <div class="faq-item">
+    <h4>Is it safe to paste error emails?</h4>
+    <p>The Copilot never connects to your org. Email addresses in what you paste are masked automatically, and nothing you paste is stored. Error emails can still contain record names, so remove customer names or other personal data before pasting.</p>
+  </div>
+
+  <div class="faq-item">
     <h4>What payment methods are accepted?</h4>
     <p>Credit and debit cards and PayPal through Gumroad, from almost any country. Prices are in US dollars; your bank converts to your currency.</p>
   </div>
@@ -1161,7 +1222,7 @@ WHERE Id = 'YOUR_OPP_ID'
 
 <!-- MOBILE STICKY CTA -->
 <div class="sticky-cta">
-  <span class="price-hint">$3.99 once · 10 free</span>
+  <span class="price-hint">$3.99 once</span>
   <a href="https://salesforce-copilot-production-c9f74d60.up.railway.app/" class="sticky-cta-btn" target="_blank">🆓 Try Free — No Payment →</a>
 </div>
 
