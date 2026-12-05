@@ -1211,12 +1211,12 @@ WHERE Id = 'YOUR_OPP_ID'
 </div>
 
 <script>
-  // Meta Pixel funnel events: Lead = started free trial, InitiateCheckout = clicked buy
+  // Meta Pixel: TryFreeClick = clicked through to the app (Lead now fires in the app on the first real answer), InitiateCheckout = clicked buy
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a");
     if (!a || typeof fbq !== "function") return;
     if (a.href.indexOf("gumroad.com") !== -1) fbq("track", "InitiateCheckout", { value: 3.99, currency: "USD" });
-    else if (a.href.indexOf("railway.app") !== -1) fbq("track", "Lead");
+    else if (a.href.indexOf("railway.app") !== -1) fbq("trackCustom", "TryFreeClick");
   });
 </script>
 
